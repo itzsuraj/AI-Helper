@@ -1,11 +1,11 @@
 import Groq from "groq-sdk";
 import { NextRequest } from "next/server";
 
-const client = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
-
 export async function POST(request: NextRequest) {
+  const client = new Groq({
+    apiKey: process.env.GROQ_API_KEY,
+  });
+
   const { messages } = await request.json();
 
   const stream = await client.chat.completions.create({
